@@ -80,14 +80,3 @@ Ngoài thao tác trực tiếp bằng chuột (chọn người ở cột trái, 
 
 ---
 
-## 5. Hướng dẫn chụp ảnh Wireshark cho báo cáo (Deliverable #3)
-
-1. Mở **Wireshark**, chọn card mạng đang dùng (Wi-Fi nếu test 2 máy, hoặc **Adapter for loopback traffic capture** nếu test trên 1 máy với `127.255.255.255`).
-2. **Chụp gói UDP Broadcast**:
-   - Nhập bộ lọc: `udp.port == 9999`
-   - Quan sát các gói đến `255.255.255.255` (hoặc `127.255.255.255`) mỗi 3 giây.
-   - Bấm vào 1 gói → mở mục **Data** để thấy nội dung rõ ràng gồm 5 trường: `HELLO|Quan|5001|online|a1b2c3` (trong đó 6 ký tự cuối là `instance_id` phân biệt từng tiến trình).
-3. **Chụp bắt tay 3 bước TCP (Three-way Handshake)**:
-   - Nhập bộ lọc: `tcp.port == 5002` (cổng TCP của máy nhận).
-   - Bấm chọn **Minh** ở cửa sổ của **Quan** để mở kết nối TCP.
-   - Chụp lại 3 gói đầu tiên: `[SYN]` → `[SYN, ACK]` → `[ACK]`, kèm gói dữ liệu `HELLO_TCP` ngay phía sau.
